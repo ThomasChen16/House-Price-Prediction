@@ -280,8 +280,15 @@ def analyze_errors(name, actual, predicted):
 # Compute error analyzes of baseline model and tuned model
 error_comparison = pd.concat([
     analyze_errors("Baseline", y_test, baseline_predictions),
+    analyze_errors("ZIP-Enhanced", y_test_zip, zip_predictions),
     analyze_errors("Tuned", y_test_zip, tuned_predictions)
 ], ignore_index=True)
+
+error_comparison["Model"] = pd.Categorical(
+    error_comparison["Model"],
+    categories=["Baseline", "ZIP-Enhanced", "Tuned"],
+    ordered=True
+)
 
 print("\nERROR ANALYSIS BY PRICE RANGE")
 print(error_comparison.round(2).to_string(index=False))
