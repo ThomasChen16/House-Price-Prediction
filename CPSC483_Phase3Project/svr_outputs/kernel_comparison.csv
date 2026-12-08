@@ -1,0 +1,3 @@
+param_regressor__svr__kernel,min,mean,count
+linear,81438.69,82511.69,21
+rbf,83011.94,106066.86,19
