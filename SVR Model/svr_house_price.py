@@ -231,4 +231,32 @@ plt.savefig(f"{OUT_DIR}/svr_permutation_importance.png", dpi=150)
 plt.show()
 plt.close()
 
+fig, ax = plt.subplots(1, 2, figsize=(6.4, 4.0))
+ax[0].hist(y / 1e3, bins=40, color="#FF9973", edgecolor="white")
+ax[0].set(title="Price ($K)", xlabel="Sale price ($K)", ylabel="Properties")
+ax[1].hist(np.log1p(y), bins=40, color="#00B3B0", edgecolor="white")
+ax[1].set(title="log(1 + price)", xlabel="Log of sale price")
+fig.suptitle("Target Transformation: Reducing Right Skew", fontweight="bold")
+fig.tight_layout()
+fig.savefig(f"{OUT_DIR}/price_log.png", dpi=200)
+plt.close()
+
+bands = pd.cut(y_test, [0, 400000, 700000, 1e9],
+               labels=[r"<\$400K", r"\$400K-\$700K", r">\$700K"])
+mae_by_band = (pd.DataFrame({"actual": y_test, "pred": pred_test, "band": bands})
+               .groupby("band", observed=True)
+               .apply(lambda d: np.abs(d.actual - d.pred).mean()))
+
+fig, ax = plt.subplots(figsize=(4.8, 3.43))
+bars = ax.bar(mae_by_band.index.astype(str), mae_by_band / 1e3,
+              color=["#00B3B0", "#E898AC", "#FF9973"], edgecolor="white")
+for r, v in zip(bars, mae_by_band / 1e3):
+    ax.text(r.get_x() + r.get_width() / 2, v + 3, f"\\${v:,.0f}K",
+            ha="center", fontsize=9, fontweight="bold")
+ax.set(ylabel="Test MAE ($K)", xlabel="Actual price range",
+       title="Error Grows with Price")
+fig.tight_layout()
+fig.savefig(f"{OUT_DIR}/mae_band.png", dpi=200)
+plt.close()
+
 print(f"\nDone. Tables and figures saved in ./{OUT_DIR}/")
