@@ -27,17 +27,13 @@ warnings.filterwarnings("ignore")
 # ----------------------------------------------------------------------
 # 1. CONFIG - edit these
 # ----------------------------------------------------------------------
-CSV_PATH = "modified_data.csv"    # path to the Kaggle CSV (inside archive.zip)
-TARGET = "price"                  # name of the price column (case-sensitive)
-RANDOM_STATE = 42                 # USE THE SAME VALUE AS YOUR TEAMMATES
-TEST_SIZE = 0.2                   # use the same split as your teammates
-N_TUNE_MAX = 5000                 # tune on a subsample if training set is bigger
-N_ITER = 40                       # random search iterations
-LOG_TARGET = True                 # price skew is ~25, so log-transform the target
-# Columns removed on purpose (explain these in your write-up):
-#  - price_per_sqft = price / sqft_living  -> TARGET LEAKAGE, must be dropped
-#  - date, street  -> not useful as raw text (street is ~unique per row)
-OUTLIER_QUANTILE = 0.995          # drop the most extreme prices (max is $26.6M vs median $461k); None to keep all
+CSV_PATH = "modified_data.csv" 
+TARGET = "price" 
+RANDOM_STATE = 42 
+TEST_SIZE = 0.2 
+N_TUNE_MAX = 5000 
+N_ITER = 40 
+LOG_TARGET = True
 DROP_COLS = ["price_per_sqft", "date", "street"]
 OUT_DIR = "svr_outputs"
 os.makedirs(OUT_DIR, exist_ok=True)
