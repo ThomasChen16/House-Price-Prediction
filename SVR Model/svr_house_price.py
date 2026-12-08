@@ -25,7 +25,7 @@ from sklearn.svm import SVR
 warnings.filterwarnings("ignore")
 
 # ----------------------------------------------------------------------
-# 1. CONFIG - edit these
+# 1. CONFIGURATIONS
 # ----------------------------------------------------------------------
 CSV_PATH = "modified_data.csv" 
 TARGET = "price" 
